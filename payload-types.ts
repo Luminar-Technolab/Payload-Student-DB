@@ -69,6 +69,8 @@ export interface Config {
   collections: {
     users: User;
     students: Student;
+    teachers: Teacher;
+    courses: Course;
     'payload-kv': PayloadKv;
     'payload-locked-documents': PayloadLockedDocument;
     'payload-preferences': PayloadPreference;
@@ -78,6 +80,8 @@ export interface Config {
   collectionsSelect: {
     users: UsersSelect<false> | UsersSelect<true>;
     students: StudentsSelect<false> | StudentsSelect<true>;
+    teachers: TeachersSelect<false> | TeachersSelect<true>;
+    courses: CoursesSelect<false> | CoursesSelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
     'payload-locked-documents': PayloadLockedDocumentsSelect<false> | PayloadLockedDocumentsSelect<true>;
     'payload-preferences': PayloadPreferencesSelect<false> | PayloadPreferencesSelect<true>;
@@ -151,8 +155,31 @@ export interface Student {
   id: string;
   name: string;
   email: string;
-  course?: string | null;
+  course?: (string | null) | Course;
   marks?: number | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "courses".
+ */
+export interface Course {
+  id: string;
+  title: string;
+  duration?: string | null;
+  teacher?: (string | null) | Teacher;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "teachers".
+ */
+export interface Teacher {
+  id: string;
+  name: string;
+  subject?: string | null;
   updatedAt: string;
   createdAt: string;
 }
@@ -187,6 +214,14 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'students';
         value: string | Student;
+      } | null)
+    | ({
+        relationTo: 'teachers';
+        value: string | Teacher;
+      } | null)
+    | ({
+        relationTo: 'courses';
+        value: string | Course;
       } | null);
   globalSlug?: string | null;
   user: {
@@ -262,6 +297,27 @@ export interface StudentsSelect<T extends boolean = true> {
   email?: T;
   course?: T;
   marks?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "teachers_select".
+ */
+export interface TeachersSelect<T extends boolean = true> {
+  name?: T;
+  subject?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "courses_select".
+ */
+export interface CoursesSelect<T extends boolean = true> {
+  title?: T;
+  duration?: T;
+  teacher?: T;
   updatedAt?: T;
   createdAt?: T;
 }

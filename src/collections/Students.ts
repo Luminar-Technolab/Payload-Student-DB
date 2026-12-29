@@ -24,7 +24,8 @@ export const Students: CollectionConfig = {
     },
     {
       name: 'course',
-      type: 'text',
+      type: "relationship",
+      relationTo:"courses"
     },
     {
       name: 'marks',
