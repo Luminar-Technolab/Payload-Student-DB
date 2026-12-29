@@ -151,7 +151,7 @@ export interface Student {
   id: string;
   name: string;
   email: string;
-  course: string;
+  course?: string | null;
   marks?: number | null;
   updatedAt: string;
   createdAt: string;

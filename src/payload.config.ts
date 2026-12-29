@@ -10,6 +10,9 @@ export default buildConfig({
   admin: {
     user: Users.slug
   },
+  cors:[
+    'http://localhost:5173'
+  ],
   collections: [Users, Students],
   editor: lexicalEditor(),
   secret: process.env.PAYLOAD_SECRET || '',

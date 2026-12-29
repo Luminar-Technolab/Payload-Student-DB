@@ -7,6 +7,9 @@ export const Students: CollectionConfig = {
   },
   access: {
     read: () => true,
+    update:({req})=>Boolean(req.user),
+    delete:({req})=>Boolean(req.user),
+    create:()=>true
   },
   fields: [
     {
