@@ -6,6 +6,7 @@ import { Students } from './collections/Students'
 import { nodemailerAdapter } from '@payloadcms/email-nodemailer'
 import { Teachers } from './collections/Teachers'
 import { Courses } from './collections/Courses'
+import { Posts } from './collections/Posts'
 
 
 export default buildConfig({
@@ -15,7 +16,7 @@ export default buildConfig({
   cors:[
     'http://localhost:5173'
   ],
-  collections: [Users, Students,Teachers,Courses],
+  collections: [Users, Students,Teachers,Courses,Posts],
   editor: lexicalEditor(),
   secret: process.env.PAYLOAD_SECRET || '',
  
